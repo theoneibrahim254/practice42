@@ -1,0 +1,79 @@
+<DOCTYPE html>
+<html>
+    <head>    <title>Simple HTML form</title>
+</head>
+    <body>
+
+        <h1>contact form</h1>
+        
+        <form method="post" action="save.asp" target="_top">
+            <label>name</label>
+            <input type="text" name="name" required ><br><br>
+            <label>phone</label>
+            <input type="text" name="email" required><br><br>
+            <label>email</label>
+            <input type="text" name="email">
+            <button type="submit">Submit</button>
+            <button type="reset">Cancel</button><br>
+            <label >gender</label>
+            <input type="radio" name="gender">Male<br>
+    <input type="radio" name="gender">Female<br>
+    <label >password</label>
+    <input type="password" name="pass"><br>
+    <button type="submit">submit</button>
+    
+    <input type="checkbox">swimming<br>
+    <input type="checkbox" >cooking<br>
+    <label>comment</label>
+    
+
+    <label>choose car</label>
+    <select name="cars" id="cars" size="1">
+        <option value="audi">audi</option>
+        <option value="martin">martin</option>
+        <option value="benz">benz</option>
+        <option value="suzu">suzu</option>
+    </select>
+        <input list="browsers">
+        <datalist id="browsers">
+            <option value="firefox">firefox</option>
+            <option value="chrome">chrome</option>
+        </datalist>
+        <br>
+        <label for="favcolor">color</label>
+        <input type="color" id="favcolor" name="favcolor">
+        <br>
+        <br>
+        <label for="birthday">birthday</label>
+        <input type="date" id="birthday" name="birthday">
+        <br>
+    <label for="datemax">before 1999-01-01</label>
+    <input type="date" id="datemax" name="datemax" max="1999-01-01">
+    <label for="gsearch">search google</label>
+    <input type="search" id="gsearch" name="gsearch">
+    <label for="fname">1st name</label>
+    <input type="text" id="fname" name="fname" value="ibra" readonly>
+    <label for="files">select file</label><br>
+    <input type="file" id="files" name="files"><br>
+    <br>
+    <label for="phone">contact</label>
+    <input type="tel" id="phone" name="phone" placeholder="123-344-45">
+    <br>
+    <button type="button" onclick="alert('Hello world!')">Click me!</button>
+    <button type="submit">submit</button>
+    <button type="reset">cancel</button>
+    <br>
+    v
+
+
+        </form>
+        <table ></table>
+       <tr> <video width="320" height="240"controls>
+            <source src="mine.mp4" type="video/mp4">
+
+
+
+            
+        </video></tr>
+    </body>
+</html>
