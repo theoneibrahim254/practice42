@@ -1,15 +1,15 @@
-# M-Pesa checkout setup
+# Huruma Kwa Wote donation checkout
 
-The storefront requests a Kenyan M-Pesa STK Push from the server. Safaricom
-credentials and the passkey stay in server-side environment variables; never
-put them in `shop.js`, HTML, browser storage, or a committed `.env` file.
+The donation site requests a Kenyan M-Pesa STK Push from the server. Donors
+choose a whole-shilling amount from KSh 10 to KSh 250,000. Safaricom credentials
+and the passkey stay in server-side environment variables; never put them in
+browser JavaScript, HTML, browser storage, or a committed `.env` file.
 
 ## Sandbox testing
 
-1. Deploy this project to Vercel. The build copies only the Everyday storefront
-   pages and shared assets into `dist`, so unrelated files in the repository
-   are not published as website content. Set Vercel's project root directory to
-   the repository root.
+1. Deploy this project to Vercel. The build publishes the charity donation page
+   and its assets into `dist`; set Vercel's project root directory to the
+   repository root. The same build is used for the GitHub Pages preview.
 2. Create and configure a Safaricom Daraja sandbox app for M-Pesa Express.
 3. In the Vercel project's environment variables, set:
 
@@ -24,10 +24,12 @@ put them in `shop.js`, HTML, browser storage, or a committed `.env` file.
    | `MPESA_CHECKOUT_TOKEN_SECRET` | A randomly generated secret with at least 32 characters |
    | `SITE_URL` | Your deployed HTTPS origin, for example `https://your-store.vercel.app` |
    | `MPESA_CALLBACK_URL` | `https://your-store.vercel.app/api/mpesa/callback` |
+   | `DONATIONS_ENABLED` | `false` until charity and payment details have been verified |
 
-4. Redeploy after setting or changing environment variables. Use a Safaricom
-   sandbox test phone number to test the prompt; sandbox transactions do not
-   charge real money.
+4. Redeploy after setting or changing environment variables. To test the
+   donation form, set `DONATIONS_ENABLED=true` while `MPESA_ENV=sandbox`, then
+   use a Safaricom sandbox test phone number. Sandbox transactions do not charge
+   real money. Set `DONATIONS_ENABLED=false` again after testing.
 
 Generate a signing secret locally with Node.js:
 
@@ -35,27 +37,27 @@ Generate a signing secret locally with Node.js:
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-## Before accepting real payments
+## Before accepting real donations
 
-The supplied shortcode `174379` is a Safaricom sandbox/test shortcode, not the
-store's live receiving account. Safaricom STK Push charges the customer's
-entered phone and settles the payment to the registered business PayBill or
-Buy Goods Till. It does **not** send an STK Push payment directly to the
-personal phone number `0710716571` shown as the store's M-Pesa support contact.
-To accept real payments, first arrange the
-correct merchant account and settlement details directly with Safaricom, then
-set `MPESA_ENV=production`, the live PayBill/Till `MPESA_BUSINESS_SHORTCODE`,
-the matching `MPESA_TRANSACTION_TYPE`, and production Daraja API credentials
-and passkey. Do not enable production until Safaricom has confirmed that the
-merchant shortcode settles to the intended account.
+The supplied shortcode `174379` is a Safaricom sandbox/test shortcode, not a
+live charity receiving account. Before opening live donations:
+
+- Publish the charity's verified registration and contact details, beneficiary
+  information, and a clear explanation of how donated funds will be used.
+- Confirm directly with Safaricom that the live merchant account and settlement
+  details belong to the intended charity.
+- Set `MPESA_ENV=production`, the confirmed live `MPESA_BUSINESS_SHORTCODE`,
+  matching `MPESA_TRANSACTION_TYPE`, and production Daraja credentials/passkey.
+- Put a donation-record and reconciliation process in place. This website does
+  not currently store a donation ledger or issue tax receipts.
+- Only then set `DONATIONS_ENABLED=true` and redeploy. Keep it `false` until
+  every item above is complete.
 
 Set up Vercel's request-rate limiting or firewall rules for `/api/mpesa/stkpush`
 before production. The API also applies a short-lived per-phone limit, but
 serverless instance memory is not a shared rate-limit store. Payment success
 is checked against Safaricom's STK Query API, not trusted from the unsigned
-callback. Orders are not persisted by this storefront, so connect an order
-database and fulfilment workflow before relying on payment confirmation to
-ship goods.
+callback.
 
 Run the payment validation tests and static storefront build with:
 

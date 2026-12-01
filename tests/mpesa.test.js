@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const stkPushHandler = require("../api/mpesa/stkpush");
 const {
   allowPhoneAttempt,
   createOrderToken,
@@ -8,7 +9,7 @@ const {
   paymentPassword,
   readOrderToken,
   timestampForNairobi,
-  validateCart,
+  validateDonationAmount,
 } = require("../lib/mpesa");
 
 const config = { tokenSecret: "a".repeat(32), shortcode: "174379", passkey: "test-passkey" };
@@ -20,6 +21,7 @@ const environmentKeys = [
   "MPESA_CONSUMER_SECRET",
   "MPESA_PASSKEY",
   "MPESA_CHECKOUT_TOKEN_SECRET",
+  "DONATIONS_ENABLED",
   "SITE_URL",
   "MPESA_CALLBACK_URL",
 ];
@@ -47,33 +49,46 @@ test("normalizes valid Kenyan M-Pesa numbers", () => {
   assert.equal(normalizePhone("0612 345 678"), null);
 });
 
-test("calculates checkout totals from the server-side product catalogue", () => {
-  const checkout = validateCart([
-    { id: "headphones", quantity: 1, price: 1 },
-    { id: "kitchen-tools", quantity: 2 },
-  ]);
-  assert.equal(checkout.amount, 7500);
-  assert.equal(checkout.items.length, 2);
+test("validates donor-entered amounts at the configured minimum and maximum", () => {
+  assert.equal(validateDonationAmount(10), 10);
+  assert.equal(validateDonationAmount(250000), 250000);
+  assert.throws(() => validateDonationAmount(9), /minimum donation is KSh 10/);
+  assert.throws(() => validateDonationAmount(250001), /limited to KSh 250,000/);
+  assert.throws(() => validateDonationAmount(10.5), /whole donation amount/);
+  assert.throws(() => validateDonationAmount("100"), /whole donation amount/);
 });
 
-test("rejects manipulated, duplicate, empty, and oversized carts", () => {
-  assert.throws(() => validateCart([]), /empty or contains too many/);
-  assert.throws(
-    () => validateCart([{ id: "headphones", quantity: 1 }, { id: "headphones", quantity: 1 }]),
-    /invalid product or quantity/
-  );
-  assert.throws(() => validateCart([{ id: "headphones", quantity: 26 }]), /invalid product or quantity/);
-  assert.throws(
-    () => validateCart([{ id: "unknown", quantity: 1 }]),
-    /invalid product or quantity/
-  );
-  assert.throws(
-    () => validateCart([
-      { id: "gold-watch", quantity: 25 },
-      { id: "silver-watch", quantity: 25 },
-      { id: "classic-watch", quantity: 25 },
-    ]),
-    /limited to KSh/
+test("keeps donation STK pushes disabled unless explicitly enabled", () => {
+  withEnvironment(
+    {
+      MPESA_ENV: "sandbox",
+      MPESA_CONSUMER_KEY: "sandbox-key",
+      MPESA_CONSUMER_SECRET: "sandbox-secret",
+      MPESA_PASSKEY: "sandbox-passkey",
+      MPESA_CHECKOUT_TOKEN_SECRET: "s".repeat(32),
+      SITE_URL: "https://everyday.example",
+      MPESA_CALLBACK_URL: "https://everyday.example/api/mpesa/callback",
+      DONATIONS_ENABLED: "false",
+    },
+    () => {
+      const response = {
+        headers: {},
+        setHeader(name, value) { this.headers[name] = value; },
+        status(code) { this.statusCode = code; return this; },
+        json(body) { this.body = body; return this; },
+      };
+      const result = stkPushHandler(
+        {
+          method: "POST",
+          headers: { origin: "https://everyday.example" },
+          body: { amount: 100, phone: "0712345678" },
+        },
+        response
+      );
+      assert.equal(response.statusCode, 503);
+      assert.match(response.body.error, /not open yet/);
+      return result;
+    }
   );
 });
 
@@ -119,6 +134,13 @@ test("accepts a sandbox configuration and rejects the test shortcode in producti
   );
   assert.equal(sandbox.shortcode, "174379");
   assert.equal(sandbox.environment, "sandbox");
+  assert.equal(sandbox.donationsEnabled, false);
+
+  const enabled = withEnvironment(
+    { ...settings, MPESA_ENV: "sandbox", DONATIONS_ENABLED: "true" },
+    () => getConfig()
+  );
+  assert.equal(enabled.donationsEnabled, true);
 
   assert.throws(
     () =>

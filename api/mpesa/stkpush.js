@@ -12,7 +12,7 @@ const {
   paymentPassword,
   readBody,
   timestampForNairobi,
-  validateCart,
+  validateDonationAmount,
   validateOrigin,
 } = require("../../lib/mpesa");
 
@@ -23,7 +23,7 @@ function sendError(res, error) {
   if (error instanceof ConfigurationError) {
     console.error("M-Pesa configuration error:", error.message);
     return res.status(503).json({
-      error: "M-Pesa checkout is not configured. Please contact the store.",
+      error: "Donation checkout is not configured yet. Please try again later.",
     });
   }
   if (error instanceof MpesaApiError) {
@@ -48,6 +48,11 @@ module.exports = async function handler(req, res) {
   try {
     const config = getConfig();
     validateOrigin(req, config);
+    if (!config.donationsEnabled) {
+      return res.status(503).json({
+        error: "Donation payments are not open yet. Please check back soon.",
+      });
+    }
     const body = readBody(req);
     if (!body) {
       throw new RequestValidationError("Send checkout details as JSON.");
@@ -59,7 +64,7 @@ module.exports = async function handler(req, res) {
         "Enter a valid Kenyan M-Pesa number, such as 0712 345 678."
       );
     }
-    const checkout = validateCart(body.items);
+    const amount = validateDonationAmount(body.amount);
     if (!allowPhoneAttempt(phone, config)) {
       return res.status(429).json({
         error: "Too many payment prompts were sent to this number. Please try again in 15 minutes.",
@@ -77,13 +82,13 @@ module.exports = async function handler(req, res) {
         Password: paymentPassword(config, timestamp),
         Timestamp: timestamp,
         TransactionType: config.transactionType,
-        Amount: checkout.amount,
+        Amount: amount,
         PartyA: phone,
         PartyB: config.shortcode,
         PhoneNumber: phone,
         CallBackURL: config.callbackUrl,
-        AccountReference: `EV${randomBytes(4).toString("hex").toUpperCase()}`,
-        TransactionDesc: "Everyday shop",
+        AccountReference: `HURUMA${randomBytes(3).toString("hex").toUpperCase()}`,
+        TransactionDesc: "HURUMA DONATE",
       }
     );
 

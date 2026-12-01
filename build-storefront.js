@@ -3,19 +3,7 @@ const path = require("node:path");
 
 const root = __dirname;
 const output = path.join(root, "dist");
-const publicFiles = [
-  "snake.html",
-  "dec.html",
-  "electronics.html",
-  "kitchen.html",
-  "watches.html",
-  "deals.html",
-  "about.html",
-  "contact.html",
-  "search.html",
-  "shop.css",
-  "shop.js",
-];
+const publicFiles = ["donation.html", "dec.html", "charity.css", "donate.js"];
 
 for (const file of publicFiles) {
   const source = path.join(root, file);
@@ -29,6 +17,6 @@ fs.mkdirSync(output, { recursive: true });
 for (const file of publicFiles) {
   fs.copyFileSync(path.join(root, file), path.join(output, file));
 }
-fs.copyFileSync(path.join(root, "dec.html"), path.join(output, "index.html"));
+fs.copyFileSync(path.join(root, "donation.html"), path.join(output, "index.html"));
 
-console.log(`Built the Everyday storefront into ${output}.`);
+console.log(`Built the Huruma Kwa Wote donation site into ${output}.`);

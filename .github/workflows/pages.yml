@@ -6,19 +6,17 @@ on:
       - main
     paths:
       - ".github/workflows/pages.yml"
-      - "about.html"
       - "build-storefront.js"
-      - "contact.html"
+      - "charity.css"
+      - "donate.js"
       - "dec.html"
-      - "deals.html"
-      - "electronics.html"
-      - "kitchen.html"
+      - "donation.html"
+      - "MPESA-SETUP.md"
       - "package.json"
-      - "search.html"
-      - "shop.css"
-      - "shop.js"
-      - "snake.html"
-      - "watches.html"
+      - "api/mpesa/config.js"
+      - "api/mpesa/stkpush.js"
+      - "lib/mpesa.js"
+      - "tests/mpesa.test.js"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-KE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Huruma Kwa Wote is a community giving initiative to support people in need with dignity and care.">
+  <title>Huruma Kwa Wote — Compassion for everyone</title>
+  <link rel="stylesheet" href="charity.css">
+  <script src="donate.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline">KINDNESS, SHARED. HOPE, GROWN TOGETHER.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Huruma Kwa Wote home">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      <span>HURUMA <strong>KWA WOTE</strong></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#purpose">Our purpose</a>
+      <a href="#transparency">Transparency</a>
+      <a class="nav-give" href="#give">Give with care <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> A COMMUNITY GIVING INITIATIVE</p>
+        <h1>Compassion<br>for <em>everyone.</em></h1>
+        <p class="hero-lede">Together, we can offer a little more care and practical support to people facing hardship.</p>
+        <a class="primary-link" href="#give">Choose an amount <span aria-hidden="true">↓</span></a>
+        <p class="hero-caption">Every contribution is your choice. Give only what feels right for you.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="ring ring-one"></div>
+        <div class="ring ring-two"></div>
+        <div class="hands">
+          <span class="hand hand-left"></span>
+          <span class="hand hand-right"></span>
+          <span class="heart">♡</span>
+        </div>
+        <span class="art-caption">HURUMA · COMPASSION</span>
+      </div>
+    </section>
+
+    <section class="purpose section-wrap" id="purpose">
+      <div>
+        <p class="eyebrow">WHY WE’RE HERE</p>
+        <h2>Small acts can make room for hope.</h2>
+      </div>
+      <div class="purpose-copy">
+        <p>Huruma Kwa Wote means “compassion for everyone.” This initiative is being created to help people in need, with dignity at the heart of every act of giving.</p>
+        <p>We’re preparing the campaign details and will publish verified information about the organization, the people it serves, and how donations are used before opening collections.</p>
+      </div>
+    </section>
+
+    <section class="giving" id="give">
+      <div class="giving-intro">
+        <p class="eyebrow">GIVE WHAT YOU CHOOSE</p>
+        <h2>A little kindness,<br><em>your way.</em></h2>
+        <p>Choose any whole amount from KSh 10 to KSh 250,000. If donations are enabled, M-Pesa will ask you to confirm the amount on your phone.</p>
+        <div class="safety-note"><span aria-hidden="true">♡</span><p>Never share your M-Pesa PIN with anyone. Review the recipient and amount on your phone before approving.</p></div>
+      </div>
+
+      <form class="donation-card" id="donation-form">
+        <div class="card-heading">
+          <span class="card-icon" aria-hidden="true">♡</span>
+          <div><p class="eyebrow">YOUR CONTRIBUTION</p><h3>Choose an amount</h3></div>
+        </div>
+        <div class="amount-options" aria-label="Suggested donation amounts">
+          <button type="button" data-amount="100" aria-pressed="false">KSh 100</button>
+          <button type="button" data-amount="500" aria-pressed="false">KSh 500</button>
+          <button type="button" data-amount="1000" aria-pressed="false">KSh 1,000</button>
+          <button type="button" data-amount="2000" aria-pressed="false">KSh 2,000</button>
+        </div>
+        <label for="donation-amount">Your amount (KSh)</label>
+        <div class="amount-field"><span aria-hidden="true">KSh</span><input id="donation-amount" name="amount" type="number" min="10" max="250000" step="1" inputmode="numeric" placeholder="Enter any amount" required></div>
+        <small class="field-hint">Whole shillings only · Minimum KSh 10 · Maximum KSh 250,000</small>
+
+        <label for="donation-phone">M-Pesa phone number</label>
+        <input id="donation-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="0712 345 678" required>
+        <small class="field-hint">Use the number that should receive the M-Pesa prompt.</small>
+
+        <p class="payment-mode" id="payment-mode" hidden></p>
+        <p class="donation-status" id="donation-status" role="status" aria-live="polite">Checking whether donation payments are available…</p>
+        <button class="submit-button" id="donation-submit" type="submit" disabled>Checking availability… <span aria-hidden="true">→</span></button>
+        <p class="card-footnote">M-Pesa confirmation is provided by Safaricom. This website does not currently issue tax receipts or keep a donation ledger.</p>
+      </form>
+    </section>
+
+    <section class="transparency section-wrap" id="transparency">
+      <div class="transparency-icon" aria-hidden="true">✳</div>
+      <div>
+        <p class="eyebrow">TRANSPARENCY FIRST</p>
+        <h2>Trust grows with clear answers.</h2>
+        <p>Donations are paused while verified organization, beneficiary, funds-use, contact, and payment-recipient details are prepared. We won’t claim charity registration, partnerships, or results that haven’t been verified.</p>
+      </div>
+      <span class="pause-label">COLLECTIONS NOT YET OPEN</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">♡</span><span>HURUMA <strong>KWA WOTE</strong></span></a>
+    <p>Compassion for everyone. Care, shared with dignity.</p>
+    <small>© 2026 Huruma Kwa Wote</small>
+  </footer>
+</body>
+</html>
