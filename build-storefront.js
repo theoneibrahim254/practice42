@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const root = __dirname;
 const output = path.join(root, "dist");
-const publicFiles = ["donation.html", "dec.html", "charity.css"];
+const publicFiles = ["donation.html", "dec.html", "charity.css", "donate.js"];
 
 for (const file of publicFiles) {
   const source = path.join(root, file);

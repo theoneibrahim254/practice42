@@ -1,11 +1,12 @@
 # Huruma Kwa Wote payment information
 
-The public page currently gives manual M-Pesa Send Money instructions for the
-personal account shown on the page. It does not process or verify transfers.
-The optional server-side STK Push API below is for a Safaricom merchant account;
-a personal Send Money phone number is not a PayBill or Till and cannot be used
-as the merchant shortcode. Keep `DONATIONS_ENABLED=false` until an official
-merchant account and campaign details are verified.
+The public page gives manual M-Pesa Send Money instructions for the personal
+account shown on the page and has an optional automated STK form. Manual
+transfers are not processed or verified by this site. Automated STK checkout
+requires an authorized Safaricom merchant account; a personal Send Money phone
+number is not a PayBill or Till and cannot be used as the merchant shortcode.
+Keep `DONATIONS_ENABLED=false` until the merchant account and campaign details
+are verified.
 
 ## Optional merchant STK sandbox setup
 
@@ -28,9 +29,11 @@ merchant account and campaign details are verified.
    | `MPESA_CALLBACK_URL` | `https://your-store.vercel.app/api/mpesa/callback` |
    | `DONATIONS_ENABLED` | `false` until charity and payment details have been verified |
 
-4. Redeploy after setting or changing environment variables. The current public
-   page does not use this STK endpoint; it displays manual Send Money details.
-   Do not enable STK checkout with the personal account shown on the page.
+4. Redeploy after setting or changing environment variables. To test the prompt,
+   set `DONATIONS_ENABLED=true` while `MPESA_ENV=sandbox` and use a Safaricom
+   sandbox test phone. Sandbox transactions do not charge real money. Set
+   `DONATIONS_ENABLED=false` again after testing. This does not enable payments
+   to the personal Send Money account shown on the page.
 
 Generate a signing secret locally with Node.js:
 

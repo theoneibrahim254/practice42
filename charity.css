@@ -101,6 +101,11 @@ h1, h2, h3, p { margin-top: 0; }
 .send-steps { margin: 18px 0; padding-left: 20px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .send-steps li { margin: 5px 0; padding-left: 3px; }
 .account-disclosure { margin: 16px 0 0; padding: 12px; background: #f5eedc; color: #695337; font-size: 10px; line-height: 1.7; }
+.mpesa-checkout { padding-top: 82px; padding-bottom: 82px; }
+.mpesa-checkout-heading { max-width: 650px; margin: 0 auto 28px; text-align: center; }
+.mpesa-checkout-heading h2 { margin-bottom: 13px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 46px); font-weight: 500; letter-spacing: -.045em; }
+.mpesa-checkout-heading > p:last-child { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.mpesa-checkout .donation-card { max-width: 640px; margin: auto; }
 
 .transparency { margin-top: 85px; margin-bottom: 85px; padding: 34px; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 22px; border: 1px solid #d5ded3; background: #eef1e8; }
 .transparency-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #dce8dc; color: var(--green); font-size: 20px; }

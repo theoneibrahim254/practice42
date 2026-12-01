@@ -49,6 +49,11 @@ async function loadPaymentConfig() {
       credentials: "same-origin",
       cache: "no-store",
     });
+    if (response.status === 404) {
+      statusMessage.textContent = "Automated checkout is only available on the Vercel deployment. Use the manual Send Money details above.";
+      submitButton.textContent = "Use manual Send Money details";
+      return;
+    }
     paymentConfig = await readJson(response, "Could not check donation payment availability.");
     if (typeof paymentConfig.donationsEnabled !== "boolean") {
       throw new Error("Donation payment availability could not be confirmed.");

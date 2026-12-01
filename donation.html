@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ed">
-  <meta name="description" content="A community appeal for John’s education. Contributions are sent manually to a personal M-Pesa account shown by recipient name before confirmation.">
+  <meta name="description" content="A community appeal for John’s education, with manual M-Pesa Send Money details and optional automated merchant checkout when configured.">
   <title>Huruma Kwa Wote — Compassion for everyone</title>
   <link rel="stylesheet" href="charity.css">
+  <script src="donate.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +29,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true">✳</span> A COMMUNITY GIVING INITIATIVE</p>
         <h1>Compassion<br>for <em>everyone.</em></h1>
-        <p class="hero-lede">Together, we can offer a little more care and practical support to people facing hardship.</p>
+        <p class="hero-lede">Support John’s education through a community giving appeal, with every contribution made by choice.</p>
         <a class="primary-link" href="#give">Choose an amount <span aria-hidden="true">↓</span></a>
         <p class="hero-caption">Every contribution is your choice. Give only what feels right for you.</p>
       </div>
@@ -82,12 +83,44 @@
       </section>
     </section>
 
+    <section class="mpesa-checkout section-wrap" id="prompt">
+      <div class="mpesa-checkout-heading">
+        <p class="eyebrow">OPTIONAL AUTOMATED CHECKOUT</p>
+        <h2>Request an M-Pesa prompt.</h2>
+        <p>The number above is a personal Send Money account. Automated prompts require a separate verified Safaricom PayBill or Till configured for this site in Vercel. Any prompt will show its merchant recipient on your phone before you approve.</p>
+      </div>
+      <form class="donation-card" id="donation-form">
+        <div class="card-heading">
+          <span class="card-icon" aria-hidden="true">♡</span>
+          <div><p class="eyebrow">SECURE MERCHANT CHECKOUT</p><h3>Choose an amount</h3></div>
+        </div>
+        <div class="amount-options" aria-label="Suggested donation amounts">
+          <button type="button" data-amount="100" aria-pressed="false">KSh 100</button>
+          <button type="button" data-amount="500" aria-pressed="false">KSh 500</button>
+          <button type="button" data-amount="1000" aria-pressed="false">KSh 1,000</button>
+          <button type="button" data-amount="2000" aria-pressed="false">KSh 2,000</button>
+        </div>
+        <label for="donation-amount">Your amount (KSh)</label>
+        <div class="amount-field"><span aria-hidden="true">KSh</span><input id="donation-amount" name="amount" type="number" min="10" max="250000" step="1" inputmode="numeric" placeholder="Enter any amount" required></div>
+        <small class="field-hint">Whole shillings only · Minimum KSh 10 · Maximum KSh 250,000</small>
+
+        <label for="donation-phone">Your M-Pesa phone number</label>
+        <input id="donation-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="0712 345 678" required>
+        <small class="field-hint">This is the phone that receives the payment prompt, not the recipient account.</small>
+
+        <p class="payment-mode" id="payment-mode" hidden></p>
+        <p class="donation-status" id="donation-status" role="status" aria-live="polite">Checking whether automated checkout is available…</p>
+        <button class="submit-button" id="donation-submit" type="submit" disabled>Checking availability… <span aria-hidden="true">→</span></button>
+        <p class="card-footnote">The merchant PayBill or Till must be verified and configured on Vercel. Never share your M-Pesa PIN; confirm the displayed recipient and amount before approving.</p>
+      </form>
+    </section>
+
     <section class="transparency section-wrap" id="transparency">
       <div class="transparency-icon" aria-hidden="true">✳</div>
       <div>
         <p class="eyebrow">TRANSPARENCY FIRST</p>
         <h2>Trust grows with clear answers.</h2>
-        <p>This appeal is for John’s education. M-Pesa will show the personal recipient IBRAHIM KENYA; confirm the name before sending. Huruma Kwa Wote makes no claim of charity registration, and transfers are not tracked or receipted by this website.</p>
+        <p>This appeal is for John’s education. Manual Send Money transfers go to the personal recipient IBRAHIM KENYA; confirm the name before sending. Automated checkout, when available, uses a separate verified merchant account. Huruma Kwa Wote makes no claim of charity registration, and this website does not keep a donation ledger or issue receipts.</p>
       </div>
       <span class="pause-label">PERSONAL ACCOUNT</span>
     </section>
