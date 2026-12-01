@@ -1,11 +1,13 @@
-# Huruma Kwa Wote donation checkout
+# Huruma Kwa Wote payment information
 
-The donation site requests a Kenyan M-Pesa STK Push from the server. Donors
-choose a whole-shilling amount from KSh 10 to KSh 250,000. Safaricom credentials
-and the passkey stay in server-side environment variables; never put them in
-browser JavaScript, HTML, browser storage, or a committed `.env` file.
+The public page currently gives manual M-Pesa Send Money instructions for the
+personal account shown on the page. It does not process or verify transfers.
+The optional server-side STK Push API below is for a Safaricom merchant account;
+a personal Send Money phone number is not a PayBill or Till and cannot be used
+as the merchant shortcode. Keep `DONATIONS_ENABLED=false` until an official
+merchant account and campaign details are verified.
 
-## Sandbox testing
+## Optional merchant STK sandbox setup
 
 1. Deploy this project to Vercel. The build publishes the charity donation page
    and its assets into `dist`; set Vercel's project root directory to the
@@ -26,10 +28,9 @@ browser JavaScript, HTML, browser storage, or a committed `.env` file.
    | `MPESA_CALLBACK_URL` | `https://your-store.vercel.app/api/mpesa/callback` |
    | `DONATIONS_ENABLED` | `false` until charity and payment details have been verified |
 
-4. Redeploy after setting or changing environment variables. To test the
-   donation form, set `DONATIONS_ENABLED=true` while `MPESA_ENV=sandbox`, then
-   use a Safaricom sandbox test phone number. Sandbox transactions do not charge
-   real money. Set `DONATIONS_ENABLED=false` again after testing.
+4. Redeploy after setting or changing environment variables. The current public
+   page does not use this STK endpoint; it displays manual Send Money details.
+   Do not enable STK checkout with the personal account shown on the page.
 
 Generate a signing secret locally with Node.js:
 

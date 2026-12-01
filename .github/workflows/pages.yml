@@ -8,7 +8,6 @@ on:
       - ".github/workflows/pages.yml"
       - "build-storefront.js"
       - "charity.css"
-      - "donate.js"
       - "dec.html"
       - "donation.html"
       - "MPESA-SETUP.md"

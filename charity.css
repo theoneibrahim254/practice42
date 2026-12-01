@@ -94,6 +94,13 @@ h1, h2, h3, p { margin-top: 0; }
 .submit-button { width: 100%; min-height: 49px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; border: 0; background: var(--green-dark); color: white; cursor: pointer; font-size: 12px; font-weight: 700; }
 .submit-button:disabled { background: #93a398; cursor: not-allowed; }
 .card-footnote { margin: 12px 0 0; color: #7d867e; font-size: 9px; line-height: 1.6; }
+.recipient-details { margin: 0; border-top: 1px solid var(--line); }
+.recipient-details > div { padding: 13px 0; display: flex; justify-content: space-between; align-items: center; gap: 15px; border-bottom: 1px solid var(--line); }
+.recipient-details dt { color: var(--muted); font-size: 10px; }
+.recipient-details dd { margin: 0; color: var(--green-dark); font-size: 13px; font-weight: 800; text-align: right; }
+.send-steps { margin: 18px 0; padding-left: 20px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.send-steps li { margin: 5px 0; padding-left: 3px; }
+.account-disclosure { margin: 16px 0 0; padding: 12px; background: #f5eedc; color: #695337; font-size: 10px; line-height: 1.7; }
 
 .transparency { margin-top: 85px; margin-bottom: 85px; padding: 34px; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 22px; border: 1px solid #d5ded3; background: #eef1e8; }
 .transparency-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #dce8dc; color: var(--green); font-size: 20px; }
