@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-KE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Good things for everyday life, at prices that feel good too. Shop thoughtfully picked electronics, kitchen essentials and watches.">
+  <title>Everyday — Good finds. Better prices.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little more joy, a little less spend. <a href="deals.html">Shop this week’s deals <span aria-hidden="true">→</span></a></div>
+  <header class="site-header">
+    <a class="brand" href="snake.html" aria-label="Everyday home">everyday<span>.</span></a>
+    <form class="search-form" action="search.html" role="search">
+      <label class="sr-only" for="site-search">Search products</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input id="site-search" type="search" name="q" placeholder="Find something lovely…">
+      <button type="submit">Search</button>
+    </form>
+    <div class="header-actions">
+      <a class="header-link" href="about.html">Our story</a>
+      <button class="cart-trigger" type="button" aria-label="Open shopping bag">Bag <span class="cart-count">0</span></button>
+      <button class="menu-trigger" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="active" href="snake.html">Home</a><a href="electronics.html">Electronics</a><a href="kitchen.html">Kitchen</a><a href="watches.html">Watches</a><a href="deals.html">Under KSh 5,000</a><a href="about.html">Our story</a>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>GOOD FINDS, GOOD FEELING</span>
+        <h1>Little things<br>make <em>everyday.</em></h1>
+        <p>Thoughtful finds for your home, your kitchen and your out-the-door moments — all at prices that just make sense.</p>
+        <div class="hero-actions"><a class="button button-dark" href="electronics.html">Explore the shop <span aria-hidden="true">→</span></a><a class="text-link" href="about.html">A bit about us <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="avatar-stack"><i>J</i><i>A</i><i>M</i></span><span><strong>Good things, great prices.</strong><br>Loved by everyday people.</span></div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A warm, sunlit living space with carefully chosen everyday essentials">
+        <div class="hero-float"><span class="float-spark">✳</span><span>GOOD DESIGN<br><strong>doesn’t need to cost more.</strong></span></div>
+        <span class="hero-image-label">A little lovely goes a long way.</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Shopping benefits">
+      <div><span class="trust-icon">↗</span><span><strong>Prices that feel right</strong><small>Everyday good value</small></span></div>
+      <div><span class="trust-icon">♡</span><span><strong>Picked with care</strong><small>Useful, lovely essentials</small></span></div>
+      <div><span class="trust-icon">⌂</span><span><strong>Right to your door</strong><small>Easy, reliable delivery</small></span></div>
+      <div><span class="trust-icon">☺</span><span><strong>Here to help</strong><small>Real people, real support</small></span></div>
+    </section>
+
+    <section class="section category-section">
+      <div class="section-heading"><div><span class="eyebrow">A LITTLE OF EVERYTHING</span><h2>Find your kind of good.</h2></div><p>Useful things, thoughtfully chosen<br>and easy to love.</p></div>
+      <div class="category-grid">
+        <a class="category-card category-electronics" href="electronics.html"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Modern over-ear headphones"><span class="category-number">01 / LISTEN &amp; CONNECT</span><span class="category-title">Everyday tech <b>↗</b></span></a>
+        <a class="category-card category-kitchen" href="kitchen.html"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Bright kitchen counter with thoughtfully arranged essentials"><span class="category-number">02 / COOK &amp; GATHER</span><span class="category-title">Kitchen things <b>↗</b></span></a>
+        <a class="category-card category-watches" href="watches.html"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Simple, classic wristwatch"><span class="category-number">03 / MAKE IT YOURS</span><span class="category-title">Watches &amp; more <b>↗</b></span></a>
+      </div>
+    </section>
+
+    <section class="section featured-section">
+      <div class="section-heading"><div><span class="eyebrow">THE GOOD STUFF, RIGHT NOW</span><h2>Little upgrades. Lovely prices.</h2></div><a class="text-link" href="deals.html">See everything under KSh 5,000 <span aria-hidden="true">→</span></a></div>
+      <div class="product-grid" data-product-grid="featured"></div>
+    </section>
+
+    <section class="wide-note"><div><span class="eyebrow">LESS SCROLLING. MORE GOOD STUFF.</span><h2>Nice things.<br><em>No fancy markup.</em></h2><p>We keep our selection thoughtful, our prices fair, and the good finds coming.</p><a class="button button-dark" href="deals.html">Meet your next favourite <span aria-hidden="true">→</span></a></div><div class="note-ornament" aria-hidden="true">a little<br><span>everyday</span><br>magic<span class="ornament-star">✳</span></div></section>
+
+    <section class="newsletter"><div><span class="eyebrow">A NOTE FROM THE EVERYDAY</span><h2>Good finds, straight to your inbox.</h2><p>First dibs on new arrivals, kind little offers and things we think you’ll love.</p></div><form class="newsletter-form"><label class="sr-only" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" placeholder="Your email address" required><button class="button button-dark" type="submit">Count me in <span aria-hidden="true">→</span></button></form></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="snake.html">everyday<span>.</span></a><p>Little things make everyday.</p><div class="footer-links"><a href="electronics.html">Electronics</a><a href="kitchen.html">Kitchen</a><a href="watches.html">Watches</a><a href="deals.html">Deals</a><a href="about.html">Our story</a><a href="contact.html">Contact</a></div><small>© 2026 everyday. Good finds, good feeling.</small></footer>
+  <div class="toast-region" aria-live="polite"></div>
+  <div class="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="cart-header"><div><span class="eyebrow">YOUR GOOD FINDS</span><h2>Your bag <span class="cart-heading-count">(0)</span></h2></div><button class="cart-close" aria-label="Close shopping bag" type="button">×</button></div><div class="cart-items"></div><div class="cart-empty"><span>✳</span><h3>Room for a little something?</h3><p>Your bag is taking a well-deserved breather.</p><button class="button button-dark cart-continue" type="button">Keep browsing</button></div><div class="cart-footer"><div><span>Subtotal</span><strong class="cart-subtotal">KSh 0</strong></div><small>Shipping and any applicable taxes are calculated at checkout.</small><button class="button button-dark checkout-button" type="button">Checkout <span aria-hidden="true">→</span></button></div></aside>
+</body>
+</html>
