@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/pages.yml"
       - "build-storefront.js"
+      - "advertisement.html"
       - "charity.css"
       - "donate.js"
       - "dec.html"

@@ -35,6 +35,21 @@ are verified.
    `DONATIONS_ENABLED=false` again after testing. This does not enable payments
    to the personal Send Money account shown on the page.
 
+## Property-page sandbox prompt
+
+The property page contains a separate KSh 10,000 sandbox test prompt. It does
+not reserve a property and is hard-limited to Safaricom's sandbox; it cannot
+collect real money. To use it on Vercel, configure the sandbox Daraja variables
+above, set `PROPERTY_STK_ENABLED=true`, and redeploy. Use a Safaricom sandbox
+test phone. Keep `MPESA_ENV=sandbox` and shortcode `174379`; the handler rejects
+production mode. GitHub Pages is static and cannot run this API.
+
+The contact number on the property page is not an STK settlement destination.
+The supplied `174379` shortcode is for testing only. Real property payments
+require an authorized production PayBill or Till, production Daraja credentials,
+verified property details, and a documented deposit/refund policy. Do not enable
+production checkout against the illustrative listings.
+
 Generate a signing secret locally with Node.js:
 
 ```text
