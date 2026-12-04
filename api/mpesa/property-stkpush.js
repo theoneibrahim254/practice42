@@ -33,7 +33,10 @@ function sendError(res, error) {
       error: "Safaricom could not start the sandbox prompt. Please try again.",
     });
   }
-  console.error("Unexpected M-Pesa sandbox checkout error.");
+  console.error(
+    "Unexpected M-Pesa sandbox checkout error:",
+    error instanceof Error ? error.constructor.name : typeof error
+  );
   return res.status(500).json({ error: "The sandbox prompt could not be started." });
 }
 
